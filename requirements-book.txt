@@ -1,0 +1,3 @@
+# Only what CI needs to BUILD the book (notebooks are not executed in CI).
+# Direct dependency is pinned; its own dependencies are resolved by pip at build time.
+jupyter-book==1.0.4.post1

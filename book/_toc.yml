@@ -1,0 +1,31 @@
+format: jb-book
+root: index
+parts:
+  - caption: Phần A – Time Series (Beijing PM2.5)
+    chapters:
+      - file: time_series/01_dataset_analysis
+      - file: time_series/02_missing_interpolation
+      - file: time_series/03_time_series_eda
+      - file: time_series/04_stationarity_testing
+      - file: time_series/05_decomposition
+      - file: time_series/06_feature_engineering
+      - file: time_series/07_anomaly_detection
+      - file: time_series/08_forecasting_rf
+      - file: time_series/09_granger_causality
+  - caption: Phần B – Text (IMDB)
+    chapters:
+      - file: text/10_dataset_analysis
+      - file: text/11_text_eda
+      - file: text/12_text_normalization
+      - file: text/13_tokenization_comparison
+      - file: text/14_stopwords_analysis
+      - file: text/15_stemming_lemmatization
+      - file: text/16_text_vectorization
+      - file: text/17_sentence_transformer
+  - caption: Báo cáo
+    chapters:
+      - file: report/time_series_report
+      - file: report/text_report
+  - caption: Tài liệu tham khảo
+    chapters:
+      - file: references

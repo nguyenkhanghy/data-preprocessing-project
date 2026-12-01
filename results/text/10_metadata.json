@@ -1,0 +1,132 @@
+{
+  "splits": {
+    "train": {
+      "n_rows": 25000,
+      "columns": [
+        "text",
+        "label"
+      ],
+      "dtypes": {
+        "text": "str",
+        "label": "int64"
+      },
+      "is_labeled": true,
+      "label_counts": {
+        "0": 12500,
+        "1": 12500
+      },
+      "label_names": [
+        "neg",
+        "pos"
+      ],
+      "n_null_text": 0,
+      "n_empty_text": 0,
+      "n_duplicate_texts": 96,
+      "n_texts_with_conflicting_labels": 0,
+      "share_with_html_tags": 0.58668,
+      "share_with_url": 0.00388,
+      "share_with_mention": 0.00036,
+      "share_with_hashtag": 0.00504,
+      "share_with_non_ascii": 0.09388,
+      "n_words": {
+        "min": 10,
+        "median": 174.0,
+        "mean": 233.7872,
+        "max": 2470
+      }
+    },
+    "test": {
+      "n_rows": 25000,
+      "columns": [
+        "text",
+        "label"
+      ],
+      "dtypes": {
+        "text": "str",
+        "label": "int64"
+      },
+      "is_labeled": true,
+      "label_counts": {
+        "0": 12500,
+        "1": 12500
+      },
+      "label_names": [
+        "neg",
+        "pos"
+      ],
+      "n_null_text": 0,
+      "n_empty_text": 0,
+      "n_duplicate_texts": 199,
+      "n_texts_with_conflicting_labels": 0,
+      "share_with_html_tags": 0.5814,
+      "share_with_url": 0.0042,
+      "share_with_mention": 0.00024,
+      "share_with_hashtag": 0.004,
+      "share_with_non_ascii": 0.09252,
+      "n_words": {
+        "min": 4,
+        "median": 172.0,
+        "mean": 228.52668,
+        "max": 2278
+      }
+    },
+    "unsupervised": {
+      "n_rows": 50000,
+      "columns": [
+        "text",
+        "label"
+      ],
+      "dtypes": {
+        "text": "str",
+        "label": "int64"
+      },
+      "is_labeled": false,
+      "label_counts": {
+        "-1": 50000
+      },
+      "label_names": [
+        "neg",
+        "pos"
+      ],
+      "n_null_text": 0,
+      "n_empty_text": 0,
+      "n_duplicate_texts": 493,
+      "n_texts_with_conflicting_labels": 0,
+      "share_with_html_tags": 0.59222,
+      "share_with_url": 0.0039,
+      "share_with_mention": 0.00016,
+      "share_with_hashtag": 0.00394,
+      "share_with_non_ascii": 0.09732,
+      "n_words": {
+        "min": 9,
+        "median": 175.0,
+        "mean": 234.43364,
+        "max": 2367
+      }
+    }
+  },
+  "label_names": [
+    "neg",
+    "pos"
+  ],
+  "overlap": {
+    "train_test_exact_duplicate_texts": 123
+  },
+  "labeled_splits": [
+    "train",
+    "test"
+  ],
+  "n_labeled_samples": 50000,
+  "n_classes": 2,
+  "checks": {
+    "at_least_min_samples": true,
+    "at_least_min_classes": true,
+    "no_null_text_in_labeled_splits": true,
+    "no_train_test_text_overlap": false
+  },
+  "verdict_TX_D1": true,
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

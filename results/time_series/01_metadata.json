@@ -1,0 +1,219 @@
+{
+  "columns_present": [
+    "No",
+    "year",
+    "month",
+    "day",
+    "hour",
+    "pm2.5",
+    "DEWP",
+    "TEMP",
+    "PRES",
+    "cbwd",
+    "Iws",
+    "Is",
+    "Ir"
+  ],
+  "columns_missing": [],
+  "columns_extra": [],
+  "n_rows": 43824,
+  "n_rows_expected_uci": 43824,
+  "dtypes": {
+    "No": "int64",
+    "year": "int64",
+    "month": "int64",
+    "day": "int64",
+    "hour": "int64",
+    "pm2.5": "float64",
+    "DEWP": "int64",
+    "TEMP": "float64",
+    "PRES": "float64",
+    "cbwd": "str",
+    "Iws": "float64",
+    "Is": "int64",
+    "Ir": "int64"
+  },
+  "checks": {
+    "schema_complete": true,
+    "n_rows_matches_uci_metadata": true,
+    "timestamps_unique": true,
+    "timestamps_monotonic": true,
+    "no_missing_hourly_timestamps": true,
+    "modal_step_is_1_hour": true,
+    "span_at_least_2_years": true
+  },
+  "time": {
+    "start": "2010-01-01T00:00:00",
+    "end": "2014-12-31T23:00:00",
+    "span_years": 4.999201460187087,
+    "n_expected_hourly_timestamps": 43824,
+    "n_unique_timestamps": 43824,
+    "n_missing_timestamps": 0,
+    "n_duplicate_timestamps": 0,
+    "is_monotonic_increasing": true,
+    "modal_step": "0 days 01:00:00",
+    "step_counts_top5": {
+      "0 days 01:00:00": 43823
+    },
+    "no_column_is_1_to_n": true
+  },
+  "n_duplicate_rows_excluding_no": 0,
+  "na_per_column": {
+    "No": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "year": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "month": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "day": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "hour": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "pm2.5": {
+      "count": 2067,
+      "pct": 4.716593647316539
+    },
+    "DEWP": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "TEMP": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "PRES": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "cbwd": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "Iws": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "Is": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "Ir": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "numeric_summary": {
+    "pm2.5": {
+      "count": 41757.0,
+      "mean": 98.61321455085375,
+      "std": 92.05038718924065,
+      "min": 0.0,
+      "25%": 29.0,
+      "50%": 72.0,
+      "75%": 137.0,
+      "max": 994.0
+    },
+    "DEWP": {
+      "count": 43824.0,
+      "mean": 1.817246257758306,
+      "std": 14.433440266136342,
+      "min": -40.0,
+      "25%": -10.0,
+      "50%": 2.0,
+      "75%": 15.0,
+      "max": 28.0
+    },
+    "TEMP": {
+      "count": 43824.0,
+      "mean": 12.448521358159981,
+      "std": 12.198612789671555,
+      "min": -19.0,
+      "25%": 2.0,
+      "50%": 14.0,
+      "75%": 23.0,
+      "max": 42.0
+    },
+    "PRES": {
+      "count": 43824.0,
+      "mean": 1016.4476542533771,
+      "std": 10.26869796157482,
+      "min": 991.0,
+      "25%": 1008.0,
+      "50%": 1016.0,
+      "75%": 1025.0,
+      "max": 1046.0
+    },
+    "Iws": {
+      "count": 43824.0,
+      "mean": 23.889139512595836,
+      "std": 50.01063466523069,
+      "min": 0.45,
+      "25%": 1.79,
+      "50%": 5.37,
+      "75%": 21.91,
+      "max": 585.6
+    },
+    "Is": {
+      "count": 43824.0,
+      "mean": 0.05273366192040891,
+      "std": 0.7603747364300459,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 27.0
+    },
+    "Ir": {
+      "count": 43824.0,
+      "mean": 0.19491602774735306,
+      "std": 1.4158667068673554,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 36.0
+    }
+  },
+  "target_nonpositive": {
+    "n_zero": 2,
+    "n_negative": 0
+  },
+  "cbwd_counts": {
+    "SE": 15290,
+    "NW": 14150,
+    "cv": 9387,
+    "NE": 4997
+  },
+  "target_na_runs": {
+    "n_runs": 214,
+    "n_na": 2067,
+    "na_fraction": 0.04716593647316539,
+    "length_min": 1,
+    "length_median": 1.0,
+    "length_p90": 24.0,
+    "length_max": 155,
+    "share_of_na_in_runs_len_1": 0.05418480890179003,
+    "share_of_na_in_runs_len_le_3": 0.08514755684567005,
+    "share_of_na_in_runs_len_ge_24": 0.683599419448476,
+    "longest_run_start": "2010-09-21 05:00:00",
+    "longest_run_end": "2010-09-27 15:00:00",
+    "starts_with_na": true,
+    "ends_with_na": false
+  },
+  "verdict_TS_D1": true,
+  "raw_file_sha256": "670a47f8c76eb5de5936354a4c5de70ce5d5da76e2483c9df3884030aded8016",
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

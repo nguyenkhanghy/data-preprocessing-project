@@ -1,0 +1,30 @@
+# Jupyter Book 1.x configuration.
+title: "Data Preprocessing Project: Time Series and Text"
+author: "Nguyễn Khang Hy"
+
+# Notebooks are executed locally and committed WITH their outputs; the build does not run them.
+execute:
+  execute_notebooks: "off"
+
+only_build_toc_files: true
+
+exclude_patterns:
+  - _build
+  - Thumbs.db
+  - .DS_Store
+  - "**.ipynb_checkpoints"
+
+repository:
+  url: https://github.com/nguyenkhanghy/data-preprocessing-project
+  path_to_book: book
+  branch: main
+
+html:
+  use_repository_button: true
+  use_issues_button: false
+
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - dollarmath
+    - colon_fence
