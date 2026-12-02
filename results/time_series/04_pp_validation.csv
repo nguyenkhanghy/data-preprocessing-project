@@ -1,0 +1,4 @@
+,PP rejection rate,ADF rejection rate,expected under H0 (nominal)
+random_walk_iid,0.05,0.055,0.05
+random_walk_ma1_theta-0.3,0.175,0.06,0.05
+stationary_ar1_phi0.9,1.0,1.0,

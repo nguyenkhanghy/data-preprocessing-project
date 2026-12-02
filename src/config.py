@@ -62,8 +62,14 @@ HF_CACHE = DATA_RAW / "hf_cache"
 # --------------------------------------------------------------------------- #
 # Decisions NOT made yet (None = undecided). Update after the evidence exists.
 # --------------------------------------------------------------------------- #
-NATURAL_NA_METHOD = None   # set after notebook 02 (method used to fill natural NA)
-TRAIN_FRACTION = None      # time-ordered train/test split, decided in Phase 5
+NATURAL_NA_METHOD = {
+    '1': 'linear',
+    '2-3': 'linear',
+    '4-12': 'linear',
+    '13-24': 'linear',
+    '25+': 'linear'
+}   # set after notebook 02 (method used to fill natural NA)
+TRAIN_FRACTION = 0.8       # time-ordered split, snapped to a calendar-year boundary (approved, Phase 5): train 2010-2013, test 2014
 NORMALIZATION_STEPS = None  # set after notebook 12 (steps reused by notebooks 13-17)
 
 

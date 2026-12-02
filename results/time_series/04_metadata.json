@@ -1,0 +1,54 @@
+{
+  "natural_na_method": {
+    "1": "linear",
+    "2-3": "linear",
+    "4-12": "linear",
+    "13-24": "linear",
+    "25+": "linear"
+  },
+  "n_train": 35064,
+  "alpha": 0.05,
+  "boxcox_lambda_train": 0.1467099689903937,
+  "transforms": [
+    "level",
+    "log1p",
+    "boxcox",
+    "diff1",
+    "diff2",
+    "log1p_diff1",
+    "boxcox_diff1",
+    "seasdiff24"
+  ],
+  "eligible_series": [
+    "level",
+    "log1p",
+    "boxcox",
+    "seasdiff24",
+    "diff1",
+    "log1p_diff1",
+    "boxcox_diff1",
+    "diff2"
+  ],
+  "stationary_choice_by_rule": "level",
+  "pp_validation": {
+    "random_walk_iid": {
+      "PP rejection rate": 0.05,
+      "ADF rejection rate": 0.055,
+      "expected under H0 (nominal)": 0.05
+    },
+    "random_walk_ma1_theta-0.3": {
+      "PP rejection rate": 0.175,
+      "ADF rejection rate": 0.06,
+      "expected under H0 (nominal)": 0.05
+    },
+    "stationary_ar1_phi0.9": {
+      "PP rejection rate": 1.0,
+      "ADF rejection rate": 1.0,
+      "expected under H0 (nominal)": null
+    }
+  },
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}
