@@ -1,0 +1,12 @@
+{
+  "max_abs_diff_features_up_to_t0": 0.0,
+  "features_causal_ok": true,
+  "rows_after_t0_whose_features_changed": 4439,
+  "noncausal_control_max_diff": 18.47916666666667,
+  "control_detects_leak": true,
+  "train_deseasonalized_max_diff_if_profile_fit_on_whole_series": 1.4172672774913906,
+  "train_deseasonalized_max_diff_with_train_only_profile": 0.0,
+  "lag1_aligned": true,
+  "target_filled_aligned": true,
+  "target_not_in_features": true
+}

@@ -1,0 +1,2 @@
+pooled_r2_stl24,pooled_r2_mstl24_168,n_blocks,n_boot,block_hours,pooled_delta_r2_weekly,delta_ci95_low,delta_ci95_high,ci_excludes_zero
+0.008033916983226197,0.004070429449119062,156,2000,168,-0.003963487534107135,-0.00859618346979808,5.168786331875769e-05,False

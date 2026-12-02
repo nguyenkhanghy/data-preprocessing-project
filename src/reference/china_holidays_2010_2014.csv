@@ -1,0 +1,33 @@
+# Bảng ngày nghỉ lễ và ngày làm bù ở Trung Quốc, 2010-2014, dùng cho notebook 06.
+# MỌI DÒNG DƯỚI ĐÂY ĐANG Ở TRẠNG THÁI "unverified": chưa được đối chiếu với nguồn chính thức.
+# Các ngày này chỉ là ứng viên (không kèm ngày làm bù và không đầy đủ các kỳ nghỉ nhiều ngày),
+# KHÔNG được dùng cho feature chính cho đến khi được xác minh.
+#
+# Cách xác minh: với mỗi dòng, đối chiếu với thông báo nghỉ lễ của Văn phòng Quốc vụ viện
+# (Trung Quốc) cho năm đó, rồi đổi status thành "verified" và điền source_url (http/https).
+# Hàm ts_utils.load_holiday_table từ chối dòng "verified" thiếu source_url.
+# Bổ sung đủ các ngày nghỉ còn thiếu và các ngày làm bù (kind = makeup_workday) trước khi
+# đặt HOLIDAY_COVERAGE_ATTESTED = True trong notebook 06.
+#
+# kind: holiday | makeup_workday ; status: verified | unverified
+date,name,kind,status,source_url,source_note
+2010-01-01,New Year's Day,holiday,unverified,,candidate from model recollection; not verified
+2011-01-01,New Year's Day,holiday,unverified,,candidate from model recollection; not verified
+2012-01-01,New Year's Day,holiday,unverified,,candidate from model recollection; not verified
+2013-01-01,New Year's Day,holiday,unverified,,candidate from model recollection; not verified
+2014-01-01,New Year's Day,holiday,unverified,,candidate from model recollection; not verified
+2010-02-14,Spring Festival (first day),holiday,unverified,,candidate from model recollection; not verified
+2011-02-03,Spring Festival (first day),holiday,unverified,,candidate from model recollection; not verified
+2012-01-23,Spring Festival (first day),holiday,unverified,,candidate from model recollection; not verified
+2013-02-10,Spring Festival (first day),holiday,unverified,,candidate from model recollection; not verified
+2014-01-31,Spring Festival (first day),holiday,unverified,,candidate from model recollection; not verified
+2010-05-01,Labour Day,holiday,unverified,,candidate from model recollection; not verified
+2011-05-01,Labour Day,holiday,unverified,,candidate from model recollection; not verified
+2012-05-01,Labour Day,holiday,unverified,,candidate from model recollection; not verified
+2013-05-01,Labour Day,holiday,unverified,,candidate from model recollection; not verified
+2014-05-01,Labour Day,holiday,unverified,,candidate from model recollection; not verified
+2010-10-01,National Day (first day),holiday,unverified,,candidate from model recollection; not verified
+2011-10-01,National Day (first day),holiday,unverified,,candidate from model recollection; not verified
+2012-10-01,National Day (first day),holiday,unverified,,candidate from model recollection; not verified
+2013-10-01,National Day (first day),holiday,unverified,,candidate from model recollection; not verified
+2014-10-01,National Day (first day),holiday,unverified,,candidate from model recollection; not verified

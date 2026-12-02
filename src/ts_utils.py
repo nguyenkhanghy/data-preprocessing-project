@@ -17,10 +17,23 @@ Phase 5 (notebooks 02-04):
   NumPy and the MacKinnon p-values of ``statsmodels``;
 * the chronological train/test cut.
 
-Masking, feature matrix and decomposition helpers for notebooks 05-08 are
-added in later steps.
+Phase 5 (notebooks 05-06, added after notebooks 02-04):
+
+* ``fill_with_split`` / ``causal_fill``: natural-NA filling with the train and
+  test parts filled separately, and a forward-fill-only (causal) variant;
+* a seasonal profile learned on a fit window only (``decompose_stl``,
+  ``decompose_mstl``, ``profile_from_components``, ``fit_seasonal_profile``,
+  ``SeasonalProfile``) plus the causal trend (``causal_trend``);
+* ``build_feature_matrix`` and ``clean_mask`` (lags, rolling statistics,
+  decomposition and calendar features; see the function docstring for the
+  leakage rules);
+* the verified-holiday table loader (``load_holiday_table``, ``holiday_flags``).
+
+Masking and anomaly helpers for notebooks 07-08 are added in later steps.
 """
 from __future__ import annotations
+
+from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
@@ -486,3 +499,389 @@ def train_test_cut(index: pd.DatetimeIndex, fraction: float | None = None):
     boundaries = np.flatnonzero(np.diff(index.year) != 0) + 1
     pos = int(boundaries[np.argmin(np.abs(boundaries - target))]) if len(boundaries) else target
     return pos, index[pos]
+
+
+# --------------------------------------------------------------------------- #
+# Filling the natural NaN with a chronological split (notebooks 06 and 08)
+# --------------------------------------------------------------------------- #
+def fill_with_split(y_raw: pd.Series, cut_pos: int, spec=None, clip_min: float | None = 0.0):
+    """Fill the natural NaN of the train part and of the test part separately.
+
+    The train part is filled with train values only, so no test observation can
+    reach a training row (a gap that crosses the cut is closed on the train side
+    with the last train value). Inside the test part, interpolation uses
+    observations that are *later* than the filled position: this is the leakage
+    risk of the secondary evaluation, see :func:`clean_mask`.
+
+    Returns ``(filled, flags)`` with the same meaning as :func:`fill_natural_na`.
+    """
+    train, flags_train = get_filled_target(y_raw.iloc[:cut_pos], spec, clip_min)
+    test, flags_test = get_filled_target(y_raw.iloc[cut_pos:], spec, clip_min)
+    return pd.concat([train, test]), pd.concat([flags_train, flags_test])
+
+
+def causal_fill(y_raw: pd.Series) -> pd.Series:
+    """Forward fill only: every value uses information available at that time.
+
+    Leading NaN (before the first observation) stay NaN and are dropped later
+    with the head of the feature matrix. A long gap repeats a stale value; this
+    is the price of causality.
+    """
+    return y_raw.astype(float).ffill()
+
+
+# --------------------------------------------------------------------------- #
+# Seasonal profile learned on a fit window only (train-only decomposition)
+# --------------------------------------------------------------------------- #
+def cycle_key(index, period: int) -> np.ndarray:
+    """Position of every timestamp inside the seasonal cycle.
+
+    ``24``  -> hour of day (0..23); ``168`` -> hour of week (Monday 00h = 0).
+    """
+    index = pd.DatetimeIndex(index)
+    hour = np.asarray(index.hour)
+    if period == 24:
+        return hour
+    if period == 168:
+        return np.asarray(index.day_of_week) * 24 + hour
+    raise ValueError("Only the 24-hour and 168-hour cycles are supported for hourly data.")
+
+
+def _require_hourly(index) -> pd.DatetimeIndex:
+    index = pd.DatetimeIndex(index)
+    if len(index) < 2 or not index.is_monotonic_increasing:
+        raise ValueError("The index must be a sorted DatetimeIndex with at least 2 timestamps.")
+    if not bool(((index[1:] - index[:-1]) == pd.Timedelta(hours=1)).all()):
+        raise ValueError("The index must be regular with a 1-hour step (no gaps, no duplicates).")
+    return index
+
+
+def _nan_free_values(y: pd.Series) -> np.ndarray:
+    values = np.asarray(y, dtype=float)
+    if np.isnan(values).any():
+        raise ValueError("The series passed to a decomposition must not contain NaN (fill it first).")
+    return values
+
+
+@dataclass
+class SeasonalProfile:
+    """Seasonal pattern learned on a fit window.
+
+    ``tables[period]`` has ``period`` values (zero mean), indexed by
+    :func:`cycle_key`. The pattern is a deterministic function of the position
+    in the cycle, so it can be applied to any later timestamp without looking at
+    later observations.
+    """
+
+    tables: dict
+    fit_start: pd.Timestamp
+    fit_end: pd.Timestamp
+    n_fit: int
+    method: str
+    profile_days: int | None = None
+
+    @property
+    def periods(self) -> tuple:
+        return tuple(sorted(self.tables))
+
+    def component(self, index, period: int) -> np.ndarray:
+        return self.tables[period][cycle_key(index, period)]
+
+    def apply(self, index, periods=None) -> np.ndarray:
+        """Sum of the seasonal components (all periods unless ``periods`` is given)."""
+        periods = self.periods if periods is None else tuple(periods)
+        total = np.zeros(len(pd.DatetimeIndex(index)))
+        for period in periods:
+            total += self.component(index, period)
+        return total
+
+    def to_dict(self) -> dict:
+        return {
+            "method": self.method,
+            "fit_start": str(self.fit_start),
+            "fit_end": str(self.fit_end),
+            "n_fit": int(self.n_fit),
+            "profile_days": self.profile_days,
+            "tables": {str(p): [float(v) for v in t] for p, t in self.tables.items()},
+        }
+
+
+def decompose_stl(y: pd.Series, period: int = 24, robust: bool = True, **stl_kwargs) -> pd.DataFrame:
+    """STL decomposition (``statsmodels``) -> observed, trend, seasonal, resid."""
+    from statsmodels.tsa.seasonal import STL
+
+    values = _nan_free_values(y)
+    res = STL(values, period=period, robust=robust, **stl_kwargs).fit()
+    return pd.DataFrame(
+        {
+            "observed": values,
+            "trend": np.asarray(res.trend, dtype=float),
+            "seasonal": np.asarray(res.seasonal, dtype=float),
+            "resid": np.asarray(res.resid, dtype=float),
+        },
+        index=y.index,
+    )
+
+
+def decompose_mstl(y: pd.Series, periods=(24, 168), iterate: int = 2, robust: bool = True) -> pd.DataFrame:
+    """MSTL decomposition (``statsmodels``) -> observed, trend, seasonal_<p>..., resid."""
+    from statsmodels.tsa.seasonal import MSTL
+
+    values = _nan_free_values(y)
+    periods = [int(p) for p in periods]
+    res = MSTL(values, periods=periods, iterate=iterate, stl_kwargs={"robust": robust}).fit()
+    seasonal = np.asarray(res.seasonal, dtype=float)
+    if seasonal.ndim == 1:
+        seasonal = seasonal.reshape(-1, 1)
+    out = {"observed": values, "trend": np.asarray(res.trend, dtype=float)}
+    for i, period in enumerate(periods):
+        out[f"seasonal_{period}"] = seasonal[:, i]
+    out["resid"] = np.asarray(res.resid, dtype=float)
+    return pd.DataFrame(out, index=y.index)
+
+
+def profile_from_components(index, seasonal: dict, profile_days: int | None = None,
+                            method: str = "stl") -> SeasonalProfile:
+    """Collapse seasonal components fitted on ``index`` into a SeasonalProfile.
+
+    ``seasonal`` maps a period to the seasonal component fitted on the window.
+    Each component is averaged by position in the cycle and centred. With
+    ``profile_days`` only the last ``profile_days`` days of the window are used
+    (the pattern of the most recent days); ``None`` uses the whole window.
+    """
+    index = _require_hourly(index)
+    n = len(index)
+    selected = np.ones(n, dtype=bool)
+    if profile_days is not None:
+        if int(profile_days) < 1:
+            raise ValueError("profile_days must be a positive number of days or None.")
+        selected[: max(0, n - int(profile_days) * 24)] = False
+    tables = {}
+    for period, component in seasonal.items():
+        component = np.asarray(component, dtype=float)
+        if component.shape != (n,):
+            raise ValueError(f"The seasonal component of period {period} must have length {n}.")
+        key = cycle_key(index, int(period))[selected]
+        sums = np.bincount(key, weights=component[selected], minlength=int(period))
+        counts = np.bincount(key, minlength=int(period))
+        table = np.divide(sums, counts, out=np.zeros(int(period)), where=counts > 0)
+        tables[int(period)] = table - table.mean()
+    return SeasonalProfile(
+        tables=tables, fit_start=index[0], fit_end=index[-1], n_fit=n,
+        method=method, profile_days=None if profile_days is None else int(profile_days),
+    )
+
+
+def fit_seasonal_profile(y_fit: pd.Series, periods=(24,), robust: bool = True,
+                         profile_days: int | None = None, iterate: int = 2):
+    """Learn the seasonal profile from ``y_fit`` ONLY (the fit window).
+
+    One period -> STL; several periods -> MSTL. Returns ``(profile, decomposition)``.
+    ``y_fit`` must be a regular hourly series without NaN. In cross-validation
+    call this once per fold with the training part of the fold.
+    """
+    _require_hourly(y_fit.index)
+    periods = tuple(int(p) for p in periods)
+    if len(periods) == 1:
+        dec = decompose_stl(y_fit, periods[0], robust=robust)
+        seasonal = {periods[0]: dec["seasonal"]}
+        method = f"stl{periods[0]}"
+    else:
+        dec = decompose_mstl(y_fit, periods, iterate=iterate, robust=robust)
+        seasonal = {p: dec[f"seasonal_{p}"] for p in periods}
+        method = "mstl" + "_".join(str(p) for p in periods)
+    return profile_from_components(y_fit.index, seasonal, profile_days, method), dec
+
+
+def causal_trend(x: pd.Series, window: int) -> pd.Series:
+    """Trailing mean over the last ``window`` values *including* the current one.
+
+    Uses no later observation (unlike the two-sided LOESS trend of STL); the
+    first ``window - 1`` values are NaN.
+    """
+    return x.rolling(int(window), min_periods=int(window)).mean()
+
+
+# --------------------------------------------------------------------------- #
+# Verified holiday table (notebook 06)
+# --------------------------------------------------------------------------- #
+HOLIDAY_FILE = config.ROOT / "src" / "reference" / "china_holidays_2010_2014.csv"
+_HOLIDAY_COLUMNS = ("date", "name", "kind", "status", "source_url", "source_note")
+
+
+def load_holiday_table(path=None):
+    """Read the holiday table and report how much of it is verified.
+
+    A row with ``status == "verified"`` must carry an http(s) ``source_url``
+    (an official notice); otherwise a ValueError is raised. Returns
+    ``(table, report)``.
+    """
+    path = HOLIDAY_FILE if path is None else path
+    table = pd.read_csv(path, comment="#", dtype=str, keep_default_na=False)
+    missing = [c for c in _HOLIDAY_COLUMNS if c not in table.columns]
+    if missing:
+        raise ValueError(f"Holiday table is missing columns: {missing}")
+    table["date"] = pd.to_datetime(table["date"], format="%Y-%m-%d")
+    for column, allowed in (("kind", {"holiday", "makeup_workday"}), ("status", {"verified", "unverified"})):
+        bad = sorted(set(table[column]) - allowed)
+        if bad:
+            raise ValueError(f"Column {column!r} has invalid values {bad}; allowed: {sorted(allowed)}")
+    no_source = table[(table["status"] == "verified") & ~table["source_url"].str.startswith(("http://", "https://"))]
+    if len(no_source):
+        raise ValueError(
+            "Rows marked 'verified' need an http(s) source_url: "
+            + ", ".join(no_source["date"].dt.strftime("%Y-%m-%d"))
+        )
+    by_year = table.groupby([table["date"].dt.year, "status"]).size().unstack(fill_value=0)
+    report = {
+        "path": str(path),
+        "n_rows": int(len(table)),
+        "n_verified": int((table["status"] == "verified").sum()),
+        "n_unverified": int((table["status"] == "unverified").sum()),
+        "rows_per_year_and_status": {int(y): {str(k): int(v) for k, v in row.items()} for y, row in by_year.iterrows()},
+    }
+    return table, report
+
+
+def holiday_flags(index, table: pd.DataFrame, include_unverified: bool = False) -> pd.DataFrame:
+    """0/1 flags ``is_holiday`` and ``is_makeup_workday`` per timestamp (by calendar day).
+
+    Unverified rows are ignored unless ``include_unverified`` is True (never
+    used for the main features).
+    """
+    index = pd.DatetimeIndex(index)
+    rows = table if include_unverified else table[table["status"] == "verified"]
+    days = index.normalize()
+    flags = {}
+    for kind, column in (("holiday", "is_holiday"), ("makeup_workday", "is_makeup_workday")):
+        dates = pd.DatetimeIndex(rows.loc[rows["kind"] == kind, "date"])
+        flags[column] = np.asarray(days.isin(dates), dtype=float)
+    return pd.DataFrame(flags, index=index)
+
+
+# --------------------------------------------------------------------------- #
+# Feature matrix for one-step-ahead forecasting (notebooks 06 and 08)
+# --------------------------------------------------------------------------- #
+FEATURE_GROUPS = ("lags", "rolling", "decomposition", "calendar", "holiday")
+
+
+def build_feature_matrix(y_features: pd.Series, y_target: pd.Series, imputed: pd.Series,
+                         profile: SeasonalProfile, *, p: int = 28, roll_windows=(6, 24, 168),
+                         trend_window: int = 168, holiday: pd.DataFrame | None = None,
+                         clean_windows=(28, 168), drop_na: bool = True):
+    """Build the feature matrix. The index of a row is the TARGET time ``tau``.
+
+    The model predicts ``y[tau]`` from information available at ``tau - 1``:
+
+    * ``lag_k`` = ``y_features[tau - k]``, k = 1..p;
+    * ``roll<w>_{mean,std,min,max,skew}`` over ``y_features[tau - w .. tau - 1]``
+      (shift by 1 before rolling; the skewness of a constant window is set to 0);
+    * ``seasonal_p<period>``: value of the *train-only* profile at ``tau`` (a
+      deterministic function of the hour, it does not look at any observation);
+    * ``deseas_lag1`` / ``trend_lag1`` / ``detrended_lag1``: the deseasonalized
+      series (``y - profile``), its causal trailing-mean trend and the difference,
+      all taken at ``tau - 1``;
+    * calendar features of ``tau`` (known in advance): sin/cos of hour (T=24),
+      day_of_week (T=7) and month (T=12, month - 1);
+    * optional verified holiday flags of ``tau`` (``holiday``).
+
+    ``y_features`` is the series the features are computed from (linearly filled
+    or causally filled); ``y_target`` is the raw observed series (NaN = missing);
+    ``imputed`` is True where ``y_target`` is NaN. Meta columns: ``target``
+    (observed value or NaN), ``target_filled`` (``y_features[tau]``),
+    ``target_observed`` and ``n_imputed_last_<w>`` (imputed values among the
+    ``w`` hours before ``tau``; see :func:`clean_mask`).
+
+    Returns ``(matrix, info)``; ``info`` lists the feature columns and groups.
+    """
+    idx = _require_hourly(y_features.index)
+    for name, other in (("y_target", y_target), ("imputed", imputed)):
+        if not other.index.equals(idx):
+            raise ValueError(f"{name} must have the same index as y_features.")
+    y = y_features.astype(float)
+    imp = imputed.astype(int)
+
+    cols: dict = {}
+    groups: dict = {g: [] for g in FEATURE_GROUPS}
+
+    def add(name, values, group):
+        cols[name] = pd.Series(np.asarray(values, dtype=float), index=idx)
+        groups[group].append(name)
+
+    for k in range(1, int(p) + 1):
+        add(f"lag_{k}", y.shift(k), "lags")
+
+    base = y.shift(1)
+    for w in roll_windows:
+        roll = base.rolling(int(w), min_periods=int(w))
+        skew = roll.skew()
+        skew = skew.mask((roll.count() >= int(w)) & skew.isna(), 0.0)
+        add(f"roll{w}_mean", roll.mean(), "rolling")
+        add(f"roll{w}_std", roll.std(), "rolling")
+        add(f"roll{w}_min", roll.min(), "rolling")
+        add(f"roll{w}_max", roll.max(), "rolling")
+        add(f"roll{w}_skew", skew, "rolling")
+
+    deseasonalized = y - profile.apply(idx)
+    trend = causal_trend(deseasonalized, trend_window)
+    for period in profile.periods:
+        add(f"seasonal_p{period}", profile.component(idx, period), "decomposition")
+    add("deseas_lag1", deseasonalized.shift(1), "decomposition")
+    add("trend_lag1", trend.shift(1), "decomposition")
+    add("detrended_lag1", (deseasonalized - trend).shift(1), "decomposition")
+
+    for name, values, period in (("hour", idx.hour, 24), ("dow", idx.day_of_week, 7), ("month", idx.month - 1, 12)):
+        angle = 2.0 * np.pi * np.asarray(values, dtype=float) / period
+        add(f"{name}_sin", np.sin(angle), "calendar")
+        add(f"{name}_cos", np.cos(angle), "calendar")
+
+    if holiday is not None:
+        aligned = holiday.reindex(idx)
+        for column in aligned.columns:
+            add(column, aligned[column], "holiday")
+
+    features = pd.DataFrame(cols, index=idx)
+    meta = pd.DataFrame(
+        {"target": y_target.astype(float), "target_filled": y, "target_observed": y_target.notna()},
+        index=idx,
+    )
+    count_cols = []
+    for w in clean_windows:
+        name = f"n_imputed_last_{w}"
+        meta[name] = imp.shift(1).rolling(int(w), min_periods=int(w)).sum()
+        count_cols.append(name)
+
+    matrix = pd.concat([meta, features], axis=1)
+    n_before = len(matrix)
+    if drop_na:
+        valid = features.notna().all(axis=1) & meta[count_cols].notna().all(axis=1)
+        matrix = matrix[valid]
+    for name in count_cols:
+        matrix[name] = matrix[name].astype(int)
+
+    info = {
+        "n_rows_before_drop": int(n_before),
+        "n_rows": int(len(matrix)),
+        "n_dropped": int(n_before - len(matrix)),
+        "first_row": matrix.index[0] if len(matrix) else None,
+        "p": int(p),
+        "roll_windows": [int(w) for w in roll_windows],
+        "trend_window": int(trend_window),
+        "clean_windows": [int(w) for w in clean_windows],
+        "profile_method": profile.method,
+        "profile_fit_start": str(profile.fit_start),
+        "profile_fit_end": str(profile.fit_end),
+        "feature_columns": list(features.columns),
+        "groups": groups,
+    }
+    return matrix, info
+
+
+def clean_mask(matrix: pd.DataFrame, window: int) -> pd.Series:
+    """Rows whose target is observed and whose last ``window`` hours contain no imputed value.
+
+    These rows are not affected by the leakage of interpolation (the fill of a
+    gap uses observations after the gap). ``window`` must be one of the
+    ``clean_windows`` used to build the matrix.
+    """
+    return (matrix[f"n_imputed_last_{window}"] == 0) & matrix["target_observed"]

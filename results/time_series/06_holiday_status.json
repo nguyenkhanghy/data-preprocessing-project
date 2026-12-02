@@ -1,0 +1,25 @@
+{
+  "path": "/Users/khangcero/Documents/data-preprocessing-project/src/reference/china_holidays_2010_2014.csv",
+  "n_rows": 20,
+  "n_verified": 0,
+  "n_unverified": 20,
+  "rows_per_year_and_status": {
+    "2010": {
+      "unverified": 4
+    },
+    "2011": {
+      "unverified": 4
+    },
+    "2012": {
+      "unverified": 4
+    },
+    "2013": {
+      "unverified": 4
+    },
+    "2014": {
+      "unverified": 4
+    }
+  },
+  "holiday_features_in_main_matrix": false,
+  "coverage_attested": false
+}

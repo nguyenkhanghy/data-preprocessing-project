@@ -1,0 +1,67 @@
+{
+  "natural_na_method": {
+    "1": "linear",
+    "2-3": "linear",
+    "4-12": "linear",
+    "13-24": "linear",
+    "25+": "linear"
+  },
+  "series": "pm2.5 at level (notebook 04), train only",
+  "train_start": "2010-01-01T00:00:00",
+  "train_end": "2013-12-31T23:00:00",
+  "n_train": 35064,
+  "n_imputed_train": 1968,
+  "test_data_used": false,
+  "main_period": 24,
+  "weekly_period_ablation_only": 168,
+  "multiplicative_shift": 1.0,
+  "trend_window_causal": 168,
+  "profile_days_main": null,
+  "validation_years": [
+    2011,
+    2012,
+    2013
+  ],
+  "n_boot": 2000,
+  "block_hours": 168,
+  "seed": 42,
+  "pooled_weekly_ablation": {
+    "pooled_r2_stl24": 0.008033916983226197,
+    "pooled_r2_mstl24_168": 0.004070429449119062,
+    "n_blocks": 156,
+    "n_boot": 2000,
+    "block_hours": 168,
+    "pooled_delta_r2_weekly": -0.003963487534107135,
+    "delta_ci95_low": -0.00859618346979808,
+    "delta_ci95_high": 5.168786331875769e-05,
+    "ci_excludes_zero": false
+  },
+  "seconds": {
+    "stl": 2.3548007011413574,
+    "mstl": 32.99463510513306
+  },
+  "environment": {
+    "python": "3.12.6",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "nltk": "3.10.4",
+      "datasets": "5.2.0",
+      "jupyter-book": "1.0.4.post1",
+      "jupyterlab": "4.6.6",
+      "ipykernel": "7.4.0",
+      "holidays": null,
+      "tokenizers": null,
+      "sentence-transformers": null,
+      "gensim": null,
+      "arch": null,
+      "wordcloud": null,
+      "networkx": null
+    }
+  }
+}
