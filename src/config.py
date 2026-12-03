@@ -70,7 +70,10 @@ NATURAL_NA_METHOD = {
     '25+': 'linear'
 }   # set after notebook 02 (method used to fill natural NA)
 TRAIN_FRACTION = 0.8       # time-ordered split, snapped to a calendar-year boundary (approved, Phase 5): train 2010-2013, test 2014
-NORMALIZATION_STEPS = None  # set after notebook 12 (steps reused by notebooks 13-17)
+NORMALIZATION_STEPS = {
+    'steps': ['html', 'lower', 'url', 'mention', 'hashtag', 'special', 'numbers', 'whitespace'],
+    'keep_punct': ''
+}   # set after notebook 12 (full pipeline; rule of section 3.4 removed no optional step); reused by notebooks 13-17
 
 
 # --------------------------------------------------------------------------- #

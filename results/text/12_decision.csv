@@ -1,0 +1,7 @@
+candidate,delta_NB,delta_LR,folds_NB_better,folds_LR_better,adopt_change
+remove url,0.0,-8.000000000019103e-05,1,1,False
+remove mention,0.0,0.0,0,0,False
+remove hashtag,0.0,0.0,0,0,False
+remove special,0.0007999999999999119,-0.007360000000000033,3,0,False
+remove numbers,0.0007599999999999829,0.0029199999999999227,4,5,False
+keep '!' and '?' as tokens,-0.0011599999999999389,0.0006399999999999739,0,3,False

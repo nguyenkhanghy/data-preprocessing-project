@@ -1,0 +1,216 @@
+{
+  "length_mann_whitney": {
+    "n_words": {
+      "U_neg": 78380080.0,
+      "p_value": 0.6548207374185703,
+      "median_neg": 174.0,
+      "median_pos": 174.0,
+      "mean_neg": 230.86784,
+      "mean_pos": 236.70656,
+      "rank_biserial": 0.0032650240000000608
+    },
+    "n_chars": {
+      "U_neg": 78035775.5,
+      "p_value": 0.8757327859095528,
+      "median_neg": 976.5,
+      "median_pos": 982.0,
+      "mean_neg": 1302.97904,
+      "mean_pos": 1347.16024,
+      "rank_biserial": -0.0011420735999999598
+    }
+  },
+  "length_train_vs_test_ks": {
+    "n_words": {
+      "KS_D": 0.015839999999999965,
+      "p_value": 0.003733938038356918,
+      "median_train": 174.0,
+      "median_test": 172.0
+    },
+    "n_chars": {
+      "KS_D": 0.01735999999999993,
+      "p_value": 0.0010562421042809038,
+      "median_train": 979.0,
+      "median_test": 962.0
+    }
+  },
+  "html": {
+    "docs_generic_expression": 14667,
+    "docs_strict_expression": 14667,
+    "docs_with_entities": 7,
+    "top_tags": [
+      [
+        "br",
+        101870
+      ],
+      [
+        "i",
+        14
+      ],
+      [
+        "spoiler",
+        2
+      ],
+      [
+        "em",
+        2
+      ],
+      [
+        "hr",
+        1
+      ],
+      [
+        "http",
+        1
+      ],
+      [
+        "grin",
+        1
+      ],
+      [
+        "sigh",
+        1
+      ]
+    ],
+    "top_entities": [
+      [
+        "&#345;",
+        7
+      ],
+      [
+        "&#305;",
+        5
+      ],
+      [
+        "&#8230;",
+        2
+      ],
+      [
+        "&A;",
+        1
+      ],
+      [
+        "&#269;",
+        1
+      ],
+      [
+        "&#8217;",
+        1
+      ],
+      [
+        "&H;",
+        1
+      ]
+    ]
+  },
+  "non_ascii": {
+    "docs": 2347,
+    "share_by_unicode_category": {
+      "L": 0.43817899637868596,
+      "C": 0.43283324711157095,
+      "S": 0.05794102431453699,
+      "N": 0.004138644593895499,
+      "Z": 0.0012071046732195206,
+      "P": 0.06570098292809105
+    }
+  },
+  "hashtag_kinds": {
+    "digits only (for example a ranking)": 214,
+    "starts with a letter or underscore": 18
+  },
+  "mention_matches": 9,
+  "url_matches": {
+    "http(s)://": 68,
+    "www.": 35
+  },
+  "docs_with_number_token": 8477,
+  "docs_with_rating_pattern": 1985,
+  "vocabulary": {
+    "neg": {
+      "n_tokens": 2865278.0,
+      "n_types": 57210.0,
+      "hapax_types": 22285.0,
+      "hapax_share_of_types": 0.3895298024820836,
+      "TTR": 0.01996664896041501
+    },
+    "pos": {
+      "n_tokens": 2941186.0,
+      "n_types": 59293.0,
+      "hapax_types": 22718.0,
+      "hapax_share_of_types": 0.383148095053379,
+      "TTR": 0.020159554683042827
+    },
+    "all": {
+      "n_tokens": 5806464.0,
+      "n_types": 80085.0,
+      "hapax_types": 30693.0,
+      "hapax_share_of_types": 0.38325529125304364,
+      "TTR": 0.013792387242907215
+    }
+  },
+  "ttr_fixed_n": {
+    "n_tokens": 500000,
+    "reps": 20,
+    "summary": {
+      "neg": {
+        "mean": 0.05212355660920213,
+        "sd": 0.00035846178050939184
+      },
+      "pos": {
+        "mean": 0.05458874103045661,
+        "sd": 0.0003738572862534991
+      }
+    }
+  },
+  "ttr_per_document": {
+    "mannwhitney_p": 1.7308365745603993e-09,
+    "spearman_with_length": -0.8130609182635172
+  },
+  "duplicates_within_split": {
+    "train": {
+      "n_rows": 25000,
+      "n_unique_texts": 24904,
+      "n_extra_copies": 96,
+      "n_texts_repeated": 92,
+      "max_copies_of_one_text": 3
+    },
+    "test": {
+      "n_rows": 25000,
+      "n_unique_texts": 24801,
+      "n_extra_copies": 199,
+      "n_texts_repeated": 191,
+      "max_copies_of_one_text": 5
+    },
+    "unsupervised": {
+      "n_rows": 50000,
+      "n_unique_texts": 49507,
+      "n_extra_copies": 493,
+      "n_texts_repeated": 482,
+      "max_copies_of_one_text": 5
+    }
+  },
+  "overlap_exact": {
+    "unique_shared_texts": 123,
+    "train_rows_affected": 123,
+    "train_share": 0.00492,
+    "test_rows_affected": 123,
+    "test_share": 0.00492,
+    "texts_with_agreeing_label": 123,
+    "texts_with_conflicting_label": 0,
+    "shared_texts_by_test_label": {
+      "neg": 95,
+      "pos": 28
+    }
+  },
+  "overlap_light_normalization": {
+    "unique_shared": 123,
+    "test_rows_affected": 123
+  },
+  "overlap_with_unsupervised": {
+    "train_and_unsupervised": 354,
+    "test_and_unsupervised": 266
+  },
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "n_train": 25000,
+  "n_folds": 5,
+  "cv": "StratifiedGroupKFold(shuffle=True), groups = hash of the raw text",
+  "models": {
+    "NB": "CountVectorizer(min_df=2, token_pattern=\\S+, lowercase=False) + MultinomialNB",
+    "LR": "TfidfVectorizer(min_df=2, sublinear_tf=True) + LogisticRegression(liblinear, C=1)"
+  },
+  "threshold": 0.001,
+  "mandatory_steps": [
+    "html",
+    "lower",
+    "whitespace"
+  ],
+  "optional_steps": [
+    "url",
+    "mention",
+    "hashtag",
+    "special",
+    "numbers"
+  ],
+  "decision": [
+    {
+      "candidate": "remove url",
+      "delta_NB": 0.0,
+      "delta_LR": -8.000000000019103e-05,
+      "folds_NB_better": 1,
+      "folds_LR_better": 1,
+      "adopt_change": false
+    },
+    {
+      "candidate": "remove mention",
+      "delta_NB": 0.0,
+      "delta_LR": 0.0,
+      "folds_NB_better": 0,
+      "folds_LR_better": 0,
+      "adopt_change": false
+    },
+    {
+      "candidate": "remove hashtag",
+      "delta_NB": 0.0,
+      "delta_LR": 0.0,
+      "folds_NB_better": 0,
+      "folds_LR_better": 0,
+      "adopt_change": false
+    },
+    {
+      "candidate": "remove special",
+      "delta_NB": 0.0007999999999999119,
+      "delta_LR": -0.007360000000000033,
+      "folds_NB_better": 3,
+      "folds_LR_better": 0,
+      "adopt_change": false
+    },
+    {
+      "candidate": "remove numbers",
+      "delta_NB": 0.0007599999999999829,
+      "delta_LR": 0.0029199999999999227,
+      "folds_NB_better": 4,
+      "folds_LR_better": 5,
+      "adopt_change": false
+    },
+    {
+      "candidate": "keep '!' and '?' as tokens",
+      "delta_NB": -0.0011599999999999389,
+      "delta_LR": 0.0006399999999999739,
+      "folds_NB_better": 0,
+      "folds_LR_better": 3,
+      "adopt_change": false
+    }
+  ],
+  "candidate": {
+    "steps": [
+      "html",
+      "lower",
+      "url",
+      "mention",
+      "hashtag",
+      "special",
+      "numbers",
+      "whitespace"
+    ],
+    "keep_punct": ""
+  },
+  "final_scores": {
+    "NB": 0.84368,
+    "LR": 0.8902800000000001
+  },
+  "hygiene_checks": {
+    "documents with an HTML tag": 0,
+    "documents with an URL": 0,
+    "documents with an @mention": 0,
+    "documents with a #hashtag starting with a letter": 0,
+    "documents with an upper-case letter": 0,
+    "documents that became empty": 0
+  },
+  "test_split_used": false,
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}
