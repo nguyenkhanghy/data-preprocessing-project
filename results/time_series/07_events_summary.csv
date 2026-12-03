@@ -1,0 +1,5 @@
+method,n_flag_hours,n_events,median_event_hours,max_event_hours
+z,772,139,3.0,46
+robust_z,1394,210,3.0,64
+stl_resid,7464,1571,3.0,36
+isolation_forest,428,109,1.0,44

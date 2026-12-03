@@ -1,0 +1,63 @@
+{
+  "kind": "retrospective anomaly detection; NOT used as a forecasting feature (notebook 08 does not read these files)",
+  "natural_na_method": {
+    "1": "linear",
+    "2-3": "linear",
+    "4-12": "linear",
+    "13-24": "linear",
+    "25+": "linear"
+  },
+  "stl_fitted_on_whole_series_uses_future_information": true,
+  "thresholds_from_train_only": true,
+  "isolation_forest_fitted_on_train_only": true,
+  "thresholds": {
+    "z": 3.0,
+    "robust_z": 3.5,
+    "stl_resid": 3.5,
+    "isolation_forest": 0.6616852769121134
+  },
+  "matched_thresholds": {
+    "z": 3.521871619705649,
+    "robust_z": 4.884483342986264,
+    "stl_resid": 16.463149211497214,
+    "isolation_forest": 0.6632361469375193
+  },
+  "matched_rate": 0.01,
+  "if_train_rate": 0.01,
+  "reference_train": {
+    "mean": 98.84261144110648,
+    "std": 91.23650817428955,
+    "median": 72.58129103794613,
+    "mad": 47.9974189909318,
+    "stl_resid_median": 1.4153498007917236,
+    "stl_resid_mad": 9.970067652044149
+  },
+  "n_isolation_forest_fit_rows": 29643,
+  "window_clean_hours": 24,
+  "ground_truth_labels_available": false,
+  "seed": 42,
+  "environment": {
+    "python": "3.12.6",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "nltk": "3.10.4",
+      "datasets": "5.2.0",
+      "jupyter-book": "1.0.4.post1",
+      "jupyterlab": "4.6.6",
+      "ipykernel": "7.4.0",
+      "holidays": null,
+      "tokenizers": null,
+      "sentence-transformers": null,
+      "gensim": null,
+      "arch": null,
+      "wordcloud": null,
+      "networkx": null
+    }
+  }
+}

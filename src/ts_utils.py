@@ -857,7 +857,8 @@ def build_feature_matrix(y_features: pd.Series, y_target: pd.Series, imputed: pd
         valid = features.notna().all(axis=1) & meta[count_cols].notna().all(axis=1)
         matrix = matrix[valid]
     for name in count_cols:
-        matrix[name] = matrix[name].astype(int)
+        if not matrix[name].isna().any():   # with drop_na=False the head keeps NaN counts
+            matrix[name] = matrix[name].astype(int)
 
     info = {
         "n_rows_before_drop": int(n_before),

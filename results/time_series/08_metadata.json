@@ -1,0 +1,94 @@
+{
+  "target": "pm2.5 at t, predicted from information available at t-1 (one step ahead)",
+  "primary_evaluation": "causal forward-fill matrix, rows in idx_primary (test, observed target, no imputed value in the previous 168 hours)",
+  "train_rows_observed_target": 32928,
+  "eval_sizes": {
+    "primary_clean168": 4916,
+    "all_observed": 8661,
+    "nonclean_observed": 3745
+  },
+  "best_params": {
+    "max_features": 1.0,
+    "min_samples_leaf": 20
+  },
+  "n_estimators": 300,
+  "n_estimators_cv": 100,
+  "grid": [
+    {
+      "max_features": 0.33,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_features": 0.33,
+      "min_samples_leaf": 5
+    },
+    {
+      "max_features": 0.33,
+      "min_samples_leaf": 20
+    },
+    {
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+    },
+    {
+      "max_features": 1.0,
+      "min_samples_leaf": 5
+    },
+    {
+      "max_features": 1.0,
+      "min_samples_leaf": 20
+    }
+  ],
+  "cv_val_years": [
+    2011,
+    2012,
+    2013
+  ],
+  "cv_seconds": 46.09267807006836,
+  "main_fit_seconds": 17.785539865493774,
+  "ablation_seconds": 173.8381118774414,
+  "p_main": 28,
+  "p_sensitivity": [
+    3,
+    28,
+    44
+  ],
+  "variant_info": {
+    "n_train_clean168_only": 17998,
+    "nan_passthrough_train_rows_with_nan_features": 14930
+  },
+  "nan_supported_by_random_forest": true,
+  "sklearn_version": "1.9.1",
+  "matches_notebook06_csv": {
+    "causal": true,
+    "linear": true
+  },
+  "holiday_features_enabled": false,
+  "test_used_for_selection": false,
+  "n_boot": 2000,
+  "seed": 42,
+  "environment": {
+    "python": "3.12.6",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "nltk": "3.10.4",
+      "datasets": "5.2.0",
+      "jupyter-book": "1.0.4.post1",
+      "jupyterlab": "4.6.6",
+      "ipykernel": "7.4.0",
+      "holidays": null,
+      "tokenizers": null,
+      "sentence-transformers": null,
+      "gensim": null,
+      "arch": null,
+      "wordcloud": null,
+      "networkx": null
+    }
+  }
+}
