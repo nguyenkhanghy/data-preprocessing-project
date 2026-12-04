@@ -1,0 +1,22 @@
+{
+  "n_train": 25000,
+  "wordnet_coverage": {
+    "share_of_types_in_wordnet": 0.5380672038316662,
+    "share_of_tokens_in_wordnet": 0.7121936321058204
+  },
+  "threshold": 0.001,
+  "decision": {
+    "candidate": "wordnet_noun",
+    "delta_LR": 0.0011599999999999389,
+    "delta_NB": -0.001040000000000041,
+    "threshold": 0.001,
+    "adopt_for_later_notebooks": false
+  },
+  "baseline_matches_notebook_12": true,
+  "test_split_used_for_selection": false,
+  "nltk_version": "3.10.4",
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

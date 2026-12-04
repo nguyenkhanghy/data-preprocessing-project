@@ -1,0 +1,47 @@
+{
+  "n_train": 25000,
+  "lists": {
+    "none": 0,
+    "nltk": 198,
+    "nltk_minus_negation": 177,
+    "sklearn": 318,
+    "top100_df": 100
+  },
+  "negation_words": [
+    "aren't",
+    "couldn't",
+    "didn't",
+    "doesn't",
+    "don't",
+    "hadn't",
+    "hasn't",
+    "haven't",
+    "isn't",
+    "mightn't",
+    "mustn't",
+    "needn't",
+    "no",
+    "nor",
+    "not",
+    "shan't",
+    "shouldn't",
+    "wasn't",
+    "weren't",
+    "won't",
+    "wouldn't"
+  ],
+  "threshold": 0.001,
+  "decision": {
+    "candidate": "nltk",
+    "delta_NB": 0.015200000000000102,
+    "delta_LR": 0.0009199999999998099,
+    "threshold": 0.001,
+    "adopt_stop_word_removal": false
+  },
+  "baseline_matches_notebook_12": true,
+  "test_split_used_for_selection": false,
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

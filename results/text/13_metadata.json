@@ -1,0 +1,45 @@
+{
+  "normalization": {
+    "steps": [
+      "html",
+      "lower",
+      "url",
+      "mention",
+      "hashtag",
+      "special",
+      "numbers",
+      "whitespace"
+    ],
+    "keep_punct": "",
+    "sentence_level_steps": [
+      "html",
+      "url",
+      "mention",
+      "hashtag",
+      "whitespace"
+    ]
+  },
+  "bpe": {
+    "merges_sweep": [
+      500,
+      2000,
+      8000,
+      16000,
+      32000
+    ],
+    "reference_merges": 8000,
+    "initial_symbols": 73,
+    "alphabet_size": 37,
+    "train_seconds": 5.0473862499929965,
+    "implementation": "own (inverted index + lazy heap), checked against a naive reference"
+  },
+  "sensitivity": {
+    "S1_test_rows_kept": 24877,
+    "S2_train_rows_kept": 24877
+  },
+  "nltk_version": "3.10.4",
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}
