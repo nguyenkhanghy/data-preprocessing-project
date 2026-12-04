@@ -1,0 +1,141 @@
+{
+  "design": "Granger causality on TRAIN 2010-2013 only; bivariate and conditional (7-variable VAR); Holm per family of 42 tests",
+  "interpretation": "statistical predictability only; not evidence of real causal relations",
+  "natural_na_method": {
+    "1": "linear",
+    "2-3": "linear",
+    "4-12": "linear",
+    "13-24": "linear",
+    "25+": "linear"
+  },
+  "variables": [
+    "pm2.5",
+    "DEWP",
+    "TEMP",
+    "PRES",
+    "Iws",
+    "Is",
+    "Ir"
+  ],
+  "train_start": "2010-01-01T00:00:00",
+  "train_end": "2013-12-31T23:00:00",
+  "n_train": 35064,
+  "n_aligned": 35040,
+  "alpha": 0.05,
+  "transformations": {
+    "pm2.5": {
+      "transform": "level",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": 0.1467099689903937
+    },
+    "DEWP": {
+      "transform": "seasdiff24",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": null
+    },
+    "TEMP": {
+      "transform": "seasdiff24",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": null
+    },
+    "PRES": {
+      "transform": "seasdiff24",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": -4.222940892653459
+    },
+    "Iws": {
+      "transform": "seasdiff24",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": -0.28060128152538205
+    },
+    "Is": {
+      "transform": "level",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": null
+    },
+    "Ir": {
+      "transform": "level",
+      "rule_satisfied": true,
+      "boxcox_lambda_train": null
+    }
+  },
+  "stationarity_rule": {
+    "preference": [
+      "level",
+      "log1p",
+      "boxcox",
+      "seasdiff24",
+      "diff1",
+      "log1p_diff1",
+      "boxcox_diff1",
+      "diff2"
+    ],
+    "acf1_min": -0.4,
+    "same_as_notebook_04": true
+  },
+  "pm25_choice_notebook04": "level",
+  "consistent_with_notebook04": true,
+  "max_lag": 48,
+  "lag_choices": {
+    "BIC (main)": 25,
+    "AIC": 48,
+    "fixed 24": 24
+  },
+  "lag_ic_minima": {
+    "BIC": 25,
+    "AIC": 48,
+    "HQIC": 29
+  },
+  "statsmodels_select_order": {
+    "aic": 48,
+    "bic": 25,
+    "hqic": 29,
+    "fpe": 48
+  },
+  "crosscheck_statsmodels": {
+    "pair": "DEWP -> pm2.5",
+    "lag": 4,
+    "bivariate": {
+      "F_own": 78.90982857508833,
+      "F_statsmodels": 78.9098285750909,
+      "p_own": 9.200311006534468e-67,
+      "p_statsmodels": 9.200311006487923e-67
+    },
+    "conditional": {
+      "F_own": 37.772458899231545,
+      "F_statsmodels": 37.77245889923509,
+      "p_own": 1.3929244488761612e-31,
+      "p_statsmodels": 1.3929244488664599e-31
+    }
+  },
+  "var_all_stable": true,
+  "n_significant_holm": {
+    "bivariate": 23,
+    "conditional": 21
+  },
+  "seed": 42,
+  "environment": {
+    "python": "3.12.6",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "nltk": "3.10.4",
+      "datasets": "5.2.0",
+      "jupyter-book": "1.0.4.post1",
+      "jupyterlab": "4.6.6",
+      "ipykernel": "7.4.0",
+      "holidays": null,
+      "tokenizers": null,
+      "sentence-transformers": null,
+      "gensim": null,
+      "arch": null,
+      "wordcloud": null,
+      "networkx": null
+    }
+  }
+}

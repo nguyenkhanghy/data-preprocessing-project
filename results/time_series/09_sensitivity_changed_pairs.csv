@@ -1,0 +1,14 @@
+method,lag_choice,cause,effect,significant_here,significant_at_main_lag
+bivariate,AIC,Ir,Iws,True,False
+bivariate,AIC,Ir,PRES,False,True
+bivariate,AIC,Is,DEWP,False,True
+bivariate,AIC,TEMP,Ir,False,True
+bivariate,AIC,TEMP,Iws,True,False
+conditional,AIC,Ir,Iws,True,False
+conditional,AIC,Is,DEWP,False,True
+conditional,AIC,Iws,PRES,False,True
+conditional,AIC,Iws,TEMP,True,False
+conditional,AIC,TEMP,Iws,True,False
+bivariate,fixed 24,TEMP,Iws,True,False
+conditional,fixed 24,Iws,TEMP,True,False
+conditional,fixed 24,TEMP,Iws,True,False
