@@ -1,0 +1,56 @@
+{
+  "normalization": {
+    "steps": [
+      "html",
+      "lower",
+      "url",
+      "mention",
+      "hashtag",
+      "special",
+      "numbers",
+      "whitespace"
+    ],
+    "keep_punct": ""
+  },
+  "sample": {
+    "per_class": 2500,
+    "tsne_per_class": 1500,
+    "seed": 42
+  },
+  "tfidf": {
+    "sublinear_tf": true,
+    "min_df": 5,
+    "bow_min_df": 2
+  },
+  "word2vec": {
+    "implementation": "own skip-gram with negative sampling in NumPy (row-wise AdaGrad)",
+    "dim": 100,
+    "window": 5,
+    "negatives": 5,
+    "epochs": 3,
+    "min_count": 5,
+    "subsample_t": 0.0001,
+    "batch_size": 8192,
+    "lr": 0.05,
+    "vocab_size": 29832,
+    "loss_per_epoch": [
+      2.585245107147648,
+      2.5121060134898245,
+      2.4950506946522397
+    ],
+    "train_seconds": 169.35073590278625,
+    "gradient_check_max_error": {
+      "v": 2.122310882590739e-09,
+      "u_pos": 2.097994597494157e-09,
+      "u_neg": 2.8653122097210826e-09
+    }
+  },
+  "documents_without_vocab_word": {
+    "train": 0,
+    "test": 0
+  },
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

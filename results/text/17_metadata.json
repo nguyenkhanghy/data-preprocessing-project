@@ -1,0 +1,71 @@
+{
+  "model": "all-MiniLM-L6-v2",
+  "device": "mps",
+  "embedding_dim": 384,
+  "max_seq_length": 256,
+  "sentence_transformers_version": "6.3.0",
+  "torch_version": "2.15.0",
+  "input": {
+    "light_steps": [
+      "html",
+      "url",
+      "mention",
+      "hashtag",
+      "whitespace"
+    ],
+    "full_steps": [
+      "html",
+      "lower",
+      "url",
+      "mention",
+      "hashtag",
+      "special",
+      "numbers",
+      "whitespace"
+    ]
+  },
+  "embedding_seconds": {
+    "train": 45.91327714920044,
+    "test": 45.74209523200989,
+    "cached_train": false,
+    "cached_test": false
+  },
+  "truncation": {
+    "share_train_truncated": 0.41124,
+    "share_test_truncated": 0.40088,
+    "median_tokens_test": 219.0,
+    "mean_share_of_tokens_kept_test": 0.6941513775196596
+  },
+  "svm": {
+    "C_grid": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "best_C_tfidf": 1.0,
+    "best_C_st": 1.0
+  },
+  "mcnemar": {
+    "official test": {
+      "only_tfidf_correct": 3305.0,
+      "only_st_correct": 1041.0,
+      "p_value": 2.8211665249136373e-271
+    },
+    "S1": {
+      "only_tfidf_correct": 3277.0,
+      "only_st_correct": 1041.0,
+      "p_value": 3.461834928851245e-266
+    }
+  },
+  "sample": {
+    "per_class": 2500,
+    "tsne_per_class": 1500,
+    "seed": 42
+  },
+  "environment": {
+    "python": "3.12.6",
+    "seed": 42
+  }
+}

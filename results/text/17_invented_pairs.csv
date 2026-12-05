@@ -1,0 +1,6 @@
+pair,tfidf_cosine,sentence_transformer_cosine
+"paraphrase, no shared words",0.0,0.6624597311019897
+"opposite sentiment, same words except one",0.501758405187691,0.768142580986023
+"negation, high word overlap",0.07944138791710771,0.7401019930839539
+unrelated sentences,0.007411944563373546,-0.02997593581676483
+identical (control),1.0000000000000002,1.0
