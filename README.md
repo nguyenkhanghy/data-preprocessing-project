@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Sinh viên | 'Nguyễn Khang Hy' |
+| Sinh viên | Nguyễn Khang Hy |
 | MSSV | `24127280` |
 | GitHub Pages | `[nguyenkhanghy/data-preprocessing-project](https://github.com/nguyenkhanghy/data-preprocessing-project)` |
 
