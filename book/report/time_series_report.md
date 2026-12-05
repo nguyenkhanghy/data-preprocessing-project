@@ -317,5 +317,3 @@ Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation forest. In *2008 Eighth
 Lütkepohl, H. (2005). *New introduction to multiple time series analysis*. Springer. https://doi.org/10.1007/978-3-540-27752-1
 
 Phillips, P. C. B., & Perron, P. (1988). Testing for a unit root in time series regression. *Biometrika*, 75(2), 335–346. https://doi.org/10.1093/biomet/75.2.335
-
-*Ghi chú xác minh.* Thông tin xuất bản được đối chiếu với trang tạp chí, nhà xuất bản hoặc cơ sở dữ liệu thư mục ngày 05/12/2026. DOI hoặc URL chỉ được ghi khi đã tra cứu thấy; mục nào chưa xác minh được thì để trống thay vì suy đoán.
