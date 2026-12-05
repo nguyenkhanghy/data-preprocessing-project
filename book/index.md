@@ -35,3 +35,9 @@ Các notebook được thực thi trên dữ liệu thực tế trong môi trư�
 Dữ liệu thô được quản lý riêng và không đưa trực tiếp vào Git repository. Mã nguồn, notebook, tài liệu và các kết quả tổng hợp cần thiết được lưu trong repository để phục vụ việc xây dựng và xem lại đồ án.
 
 Quy trình triển khai GitHub Pages được sử dụng để build và xuất bản Jupyter Book. Việc build sách không thay thế cho quá trình thực thi notebook; kết quả thực nghiệm được tạo và kiểm tra riêng trước khi xuất bản.
+
+### Mã nguồn / Source Code
+
+Mã nguồn, Jupyter notebooks và lịch sử phát triển của đồ án được lưu tại:
+
+[GitHub Repository – Data Preprocessing Project](https://github.com/nguyenkhanghy/data-preprocessing-project)
